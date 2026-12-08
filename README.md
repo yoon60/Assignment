@@ -6,6 +6,7 @@
 |---|---|
 | `MoneyChangerFrame.java` | 금액 환산기 (Money Changer) |
 | `BlockMovingByKeyFrame.java` | 방향키 블록 이동 + 목표 잡기 게임 |
+| `BlockCreationAndDraggingFrame.java` | 블록 생성 및 마우스 드래그 배치 |
 
 ## 실행 방법
 ```bash
@@ -14,6 +15,9 @@ java MoneyChangerFrame
 
 javac -encoding UTF-8 BlockMovingByKeyFrame.java
 java BlockMovingByKeyFrame
+
+javac -encoding UTF-8 BlockCreationAndDraggingFrame.java
+java BlockCreationAndDraggingFrame
 ```
 
 ---
@@ -61,3 +65,29 @@ java BlockMovingByKeyFrame
 | Swing 컴포넌트 | 2차원 `JLabel` 배열로 칸 표현, 배경색으로 블록 표시 |
 | 기본 패키지 | `Random`으로 목표 위치 생성 |
 | 클래스 | `JFrame` 상속, static 내부 클래스 `MyPanel` |
+
+---
+
+## 3. Block Creation and Dragging (블록 생성 및 드래그 배치)
+
+`m` 키로 색깔 블록을 만들고 마우스로 끌어서 배치하는 프로그램에 블록 선택·삭제 기능을 추가했습니다.
+
+### 기본 기능
+- `m` 키를 누르면 임의 색상의 80x80 블록 생성
+- 블록을 마우스로 드래그해 원하는 위치로 이동
+
+### 추가한 기능
+1. **블록 번호와 글자색 자동 결정**: 만든 순서대로 번호를 표시하고, 배경색 밝기를 계산해 글자를 검은색 또는 흰색으로 정해 잘 보이게 함
+2. **선택과 맨 앞으로 가져오기**: 클릭한 블록에 테두리를 표시하고 다른 블록보다 위에 보이게 함, 빈 곳을 클릭하면 선택 해제
+3. **선택 블록 삭제**: Delete 또는 Backspace 키로 선택한 블록 삭제
+4. **화면 밖 이동 방지**: 드래그할 때 블록이 창 밖으로 나가지 않도록 위치 제한
+5. **블록 개수 표시**: 창 제목에 현재 블록 개수 표시
+
+### 사용한 내용
+| 수업 내용 | 적용한 곳 |
+|---|---|
+| 마우스 이벤트 처리 | `MouseAdapter`의 `mousePressed`, `mouseDragged`로 선택과 드래그 |
+| 키 이벤트 처리 | `KeyAdapter`로 `m` 키 생성, Delete 키 삭제 |
+| 컴포넌트 다루기 | 배치관리자 없이(`null` 레이아웃) 위치 지정, `add` / `remove`, `setComponentZOrder`로 겹침 순서 변경 |
+| Swing 컴포넌트 | `JLabel` 배경색·글자·테두리(`BorderFactory`) 설정 |
+| 클래스 | `JFrame` 상속, 내부 클래스 `MyPanel`과 `MyMouse` |
